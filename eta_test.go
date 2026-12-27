@@ -10,8 +10,9 @@ type fakeClock struct{ t time.Time }
 func (c *fakeClock) Now() time.Time { return c.t }
 
 func TestEstimate(t *testing.T) {
-	c := &fakeClock{t: time.Now()}
 	e := NewETA(100)
+	// 假时钟从 e 记录的真实起点开始，免得两次 time.Now() 之间差几微秒导致结果有误差
+	c := &fakeClock{t: e.start}
 	e.now = c.Now
 
 	// 10 秒完成 10 个 -> 每个 1 秒，剩 90 个 -> 90 秒
